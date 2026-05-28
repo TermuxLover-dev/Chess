@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phoenix Chess</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header id="topbar">
+    <div class="player-info">
+      <span id="profile-avatar"></span>
+      <span id="player-name">Guest</span>
+      <span id="player-rating">1200</span>
+    </div>
+    <div class="timer-group">
+      <span class="timer" id="white-timer">--:--</span>
+      <span class="timer-divider">|</span>
+      <span class="timer" id="black-timer">--:--</span>
+    </div>
+    <button id="sidebarToggle" class="icon"><svg height="28" viewBox="0 0 28 28" width="28"><rect y="5" width="28" height="3" rx="1.5"/><rect y="12" width="28" height="3" rx="1.5"/><rect y="19" width="28" height="3" rx="1.5"/></svg></button>
+  </header>
+
+  <!-- Sidebar Menu -->
+  <nav id="sidebar">
+    <div class="menu-list">
+      <button class="menu-btn active" data-section="play">Play</button>
+      <button class="menu-btn" data-section="bots">Bots</button>
+      <button class="menu-btn" data-section="puzzles">Puzzles</button>
+      <button class="menu-btn" data-section="analysis">Analysis</button>
+      <button class="menu-btn" data-section="settings">Settings</button>
+    </div>
+    <div class="daily-reward" id="dailyReward"></div>
+    <div class="achievements" id="achievements"></div>
+  </nav>
+
+  <!-- Main Container -->
+  <main id="main">
+    <!-- Chessboard/primary area -->
+    <section id="game-section" class="section section-active">
+      <div id="board-controls">
+        <button id="undoBtn" title="Undo Move"><svg width="22" height="22"><path d="M10 2.5v3a7.5 7.5 0 1 1-6.66 11" stroke-width="2" stroke="currentColor" fill="none"/></svg></button>
+        <button id="redoBtn" title="Redo Move"><svg width="22" height="22"><path d="M12 2.5v3A7.5 7.5 0 1 0 18.66 17" stroke-width="2" stroke="currentColor" fill="none"/></svg></button>
+        <button id="flipBtn" title="Flip Board"><svg width="22" height="22"><path d="M4 7 v-2a7 7 0 1 1 7 7 h-5" stroke-width="2" stroke="currentColor" fill="none"/><path d="M7 8l-3-3l3-3" stroke-width="2" stroke="currentColor" fill="none"/></svg></button>
+      </div>
+      <div id="chess-container">
+        <div id="chessboard"></div>
+        <div id="eval-bar-wrapper"><div id="eval-bar"></div></div>
+        <canvas id="arrows-layer"></canvas>
+      </div>
+      <div id="move-history-panel">
+        <div id="history-header">
+          <span>Move History</span>
+          <button id="exportPGN">Export PGN</button>
+          <button id="importPGN">Import PGN</button>
+        </div>
+        <div id="move-history"></div>
+      </div>
+      <div id="game-controls">
+        <button id="resignBtn">Resign</button>
+        <button id="drawBtn">Draw</button>
+        <button id="restartBtn">Restart</button>
+      </div>
+      <div id="game-status"></div>
+    </section>
+
+    <!-- Bots Panel -->
+    <section id="bots-section" class="section">
+      <h2>Play vs Bot</h2>
+      <div class="bot-diff-list">
+        <button class="bot-btn" data-diff="0">Beginner (200)</button>
+        <button class="bot-btn" data-diff="1">Easy (400)</button>
+        <button class="bot-btn" data-diff="2">Medium (800)</button>
+        <button class="bot-btn" data-diff="3">Hard (1200)</button>
+        <button class="bot-btn" data-diff="4">Master (1600)</button>
+      </div>
+      <div id="current-bot"></div>
+    </section>
+
+    <!-- Puzzles Panel -->
+    <section id="puzzles-section" class="section">
+      <h2>Chess Puzzles</h2>
+      <div id="puzzle-header">
+        <span id="puzzle-type"></span>
+        <span id="puzzle-rating"></span>
+        <span id="puzzle-timer"></span>
+      </div>
+      <div id="puzzle-board"></div>
+      <div id="puzzle-controls">
+        <button id="puzzleSkip">Next Puzzle</button>
+      </div>
+      <div id="puzzle-status"></div>
+      <div id="puzzle-stats"></div>
+    </section>
+
+    <!-- Analysis Panel -->
+    <section id="analysis-section" class="section">
+      <h2>Analysis Board</h2>
+      <div id="analysis-board-area">
+        <div id="analysis-board"></div>
+        <canvas id="analysis-arrows"></canvas>
+      </div>
+      <div id="analysis-controls">
+        <button id="startAnalysis">Start Analysis</button>
+        <button id="stepBack">&#8592; Prev</button>
+        <button id="stepForward">Next &#8594;</button>
+      </div>
+      <div id="analysis-bar"></div>
+      <div id="analysis-move-info"></div>
+      <div id="analysis-history"></div>
+    </section>
+
+    <!-- Settings Panel -->
+    <section id="settings-section" class="section">
+      <h2>Settings</h2>
+      <label><input type="checkbox" id="toggleDark"> Dark Mode</label>
+      <label>Board Theme:
+        <select id="boardTheme">
+          <option value="green">Green</option>
+          <option value="brown">Brown</option>
+          <option value="blue">Blue</option>
+        </select>
+      </label>
+      <label>Piece Style:
+        <select id="pieceStyle">
+          <option value="classic">Classic</option>
+          <option value="neo">Neo</option>
+          <option value="alpha">Alpha</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="toggleSound"> Sound On</label>
+      <button id="settingsReset">Reset Settings</button>
+      <div id="settings-status"></div>
+    </section>
+  </main>
+
+  <div id="overlay"></div>
+  <div id="popup"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
